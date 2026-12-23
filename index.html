@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Promotion System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Employee Promotion Management</h1>
+        <p>Employee Records & Promotion History</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('employee')">Add Employee</button>
+        <button onclick="showSection('promotion')">Promotion</button>
+        <button onclick="showSection('history')">History</button>
+    </nav>
+
+    <main>
+
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+            <h3>Total Employees: <span id="total">0</span></h3>
+            <h3>Promotion Records: <span id="promoted">0</span></h3>
+        </section>
+
+        <section id="employee" hidden>
+            <h2>Add Employee</h2>
+
+            <form id="employeeForm">
+                <input id="employeeID" type="number"
+                    placeholder="Employee ID" required>
+
+                <input id="employeeName" type="text"
+                    placeholder="Employee Name" required>
+
+                <input id="department" type="text"
+                    placeholder="Department" required>
+
+                <input id="designation" type="text"
+                    placeholder="Current Designation" required>
+
+                <input id="salary" type="number"
+                    placeholder="Current Salary" required>
+
+                <button type="submit">Save Employee</button>
+            </form>
+        </section>
+
+        <section id="promotion" hidden>
+            <h2>Promotion Details</h2>
+
+            <form id="promotionForm">
+                <input id="promotionID" type="number"
+                    placeholder="Employee ID" required>
+
+                <input id="newDesignation" type="text"
+                    placeholder="New Designation" required>
+
+                <input id="promotionDate" type="date" required>
+
+                <input id="revisedSalary" type="number"
+                    placeholder="Revised Salary" required>
+
+                <button type="submit">Update Promotion</button>
+            </form>
+        </section>
+
+       <section id="history" hidden>
+    <h2>Employee Promotion History</h2>
+
+    <input
+        type="text"
+        id="searchEmployee"
+        placeholder="Search Employee by ID or Name"
+        oninput="displayEmployees()"
+    >
+<button onclick="downloadPDF()">
+    Download PDF Report
+</button>
+    <div id="employeeRecords"></div>
+</section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
